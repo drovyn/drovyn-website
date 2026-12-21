@@ -167,6 +167,41 @@ nav[aria-label="Main"] .tab{height:38px;padding:0 11px;font-size:13px}
 @media (max-width:1000px){.hide-sm{display:none!important}}
 @media (max-width:380px){nav[aria-label="Main"] .tab{padding:0 7px;font-size:12px}.seg{font-size:13px}}
 @supports (animation-timeline: view()){@media (max-width:760px){.pgrid.rv-up{animation-range:entry 0% entry 20%}}}
+
+/* deeper red tick lines above headings */
+.tick{background:#B5102A;box-shadow:0 0 10px rgba(200,16,46,.95),0 0 26px rgba(150,8,28,.65)}
+/* very slow pulse on the straight glowing lines */
+.beam::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px;border-radius:50%;pointer-events:none;background:linear-gradient(90deg,rgba(255,59,69,0),rgba(255,59,69,.55) 30%,rgba(255,140,146,.7) 50%,rgba(255,59,69,.55) 70%,rgba(255,59,69,0));filter:blur(7px);opacity:0;animation:beamGlow 9s ease-in-out infinite}
+.beam::after{animation:beamCore 9s ease-in-out infinite}
+@keyframes beamGlow{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes beamCore{0%,100%{opacity:.55;transform:scaleX(.8)}50%{opacity:1;transform:scaleX(1.35)}}
+.glow:active::after,.glow:active::before{opacity:1}
+.mag:active,.pbtn:active,.seg:active{scale:.97}
+@media (prefers-reduced-motion:reduce){.beam::before,.beam::after{animation:none!important}}
+/* phone type scale */
+@media (max-width:760px){
+#top{min-height:0!important;padding:132px 6% 84px!important}
+#top p[style*="font-size: 18px"]{font-size:15px!important}
+#top a[style*="height: 54px"]{height:48px!important;padding:0 22px!important;font-size:15px!important}
+#top .beam{margin:26px 0 28px!important}
+#top>div.rv-par{left:0!important;opacity:.55}
+section{padding-top:72px!important;padding-bottom:72px!important}
+section p[style*="font-size: 16px"],section p[style*="font-size: 17px"]{font-size:14px!important}
+section p[style*="font-size: 15px"]{font-size:13.5px!important}
+section h3[style*="font-size: 21px"]{font-size:15px!important}
+.h2,section h2.chrome{font-size:23px!important}
+#contact h2{font-size:24px!important}
+.shead{padding:20px 2px;gap:8px 20px}
+.stitle{font-size:16px}.sdesc{font-size:13.5px}.sfrom{font-size:13px}.snum{flex-basis:36px;font-size:12px}
+.chip{height:30px;padding:0 11px;font-size:12.5px}.more{font-size:13px}
+.pcard{padding:26px 22px 32px;gap:14px}
+.pname{font-size:18px}.pline{font-size:13px}.pprice{font-size:30px}.pprice span{font-size:13px}
+.plist{font-size:13.5px;gap:9px}.dash{margin-top:9px;width:12px}.psmall{font-size:12px}
+.pbtn{height:46px;font-size:14px}.ptag{font-size:10px}
+.sheet{padding:24px 20px}.fl{font-size:12.5px}.inp{height:46px}
+#planNote,.extra{font-size:13px!important}
+.foot{font-size:13px!important}
+}
 </style>
 <script src="assets/posthog.js"></script>
 </head>
@@ -512,6 +547,41 @@ nav[aria-label="Main"] .tab{height:38px;padding:0 11px;font-size:13px}
     });
   }
 
+
+  /* touch screens: the same cursor effects, driven by time, scroll and touch */
+  if (!fine && !still) {
+    var t0 = performance.now(), heroOn = true;
+    new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; }).observe(hero);
+    (function drift(now) {
+      var t = (now - t0) / 1000;
+      root.style.setProperty("--cx", (50 + Math.sin(t / 6) * 35) + "%");
+      root.style.setProperty("--cy", (45 + Math.cos(t / 8) * 30) + "%");
+      if (heroOn) {
+        root.style.setProperty("--px", (Math.sin(t / 5) * 0.8).toFixed(3));
+        root.style.setProperty("--py", (Math.cos(t / 7) * 0.6).toFixed(3));
+      }
+      requestAnimationFrame(drift);
+    })(t0);
+    document.addEventListener("pointerdown", function (e) {
+      var g = e.target.closest && e.target.closest(".glow");
+      if (!g) return;
+      var r = g.getBoundingClientRect();
+      g.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      g.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
+    var tq = false;
+    function scrollTilt() {
+      tq = false;
+      $$("[data-tilt]").forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        var d = ((r.top + r.height / 2) - innerHeight / 2) / innerHeight;
+        c.style.rotate = "1 0 0 " + (d * 10).toFixed(2) + "deg";
+      });
+    }
+    addEventListener("scroll", function () { if (!tq) { tq = true; requestAnimationFrame(scrollTilt); } }, { passive: true });
+    scrollTilt();
+  }
   /* package cards tilt toward the cursor */
   function tilt(card) {
     if (!fine || still) return;
