@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DROVYN website — draft</title>
+<meta name="description" content="DROVYN is a creative and digital growth partner: social media, brand films, video editing and websites for cafés, restaurants, brands and creators.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lexend+Exa:wght@300;400&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050506}
+a{color:inherit;text-decoration:none}a:hover{color:#fff}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.45)}
+.glass:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px rgba(255,255,255,.18),0 0 28px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.45)}
+.btn-red{background:linear-gradient(180deg,rgba(255,92,100,.55),rgba(200,16,46,.55));border:1px solid rgba(255,120,128,.45);box-shadow:inset 0 1px 0 rgba(255,200,204,.45),inset 0 -1px 0 rgba(60,0,8,.5),0 10px 30px rgba(200,16,46,.25);transition:box-shadow .25s}
+.btn-red:hover{box-shadow:inset 0 1px 0 rgba(255,210,214,.55),0 0 0 1px rgba(255,120,128,.5),0 0 34px rgba(255,59,69,.45),0 12px 34px rgba(200,16,46,.35)}
+.chrome{background:linear-gradient(180deg,#FFFFFF 0%,#F1F3F5 30%,#B9BEC5 50%,#8E949C 56%,#D9DCE0 72%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.silv{background:linear-gradient(180deg,#F4F5F7 0%,#C9CDD3 45%,#80868F 58%,#D5D9DE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rgrad{background:linear-gradient(180deg,#FF6A72 0%,#FF3B45 45%,#C8102E 62%,#FF4E57 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,59,69,.45))}
+.word{background:linear-gradient(180deg,#fff 0%,#D5D9DE 45%,#7A8089 55%,#E4E6EA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.beam{position:relative;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,59,69,0),rgba(255,59,69,.9) 35%,#FFC2C5 50%,rgba(255,59,69,.9) 65%,rgba(255,59,69,0));box-shadow:0 0 14px rgba(255,59,69,.65),0 0 40px rgba(255,59,69,.3)}
+.beam::after{content:"";position:absolute;left:50%;top:50%;width:90px;height:6px;margin:-3px 0 0 -45px;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,210,212,.8) 40%,rgba(255,59,69,0));filter:blur(1px)}
+.tick{width:56px;height:2px;border-radius:2px;background:#FF3B45;box-shadow:0 0 12px #FF3B45}
+.sweep{stroke-dasharray:110 1200;animation:sweep 6.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sweep{from{stroke-dashoffset:1310}to{stroke-dashoffset:0}}
+.breathe{animation:breathe 6s ease-in-out infinite}.b2{animation-delay:-3s}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.62}}
+.panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),calc(100% - 56px) 100%,0 100%)}
+.inp{width:100%;box-sizing:border-box;height:50px;border-radius:14px;padding:0 16px;font:inherit;font-size:16px;color:#ECEDEF;outline:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.inp:focus{border-color:rgba(255,255,255,.35)}
+/* scroll animations: driven by scroll position, no script; browsers without support show everything as is */
+@supports (animation-timeline: view()){
+.rv-up,.rv-row,.rv-zoom{animation:rvUp linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.rv-row{animation-name:rvRow}.rv-zoom{animation-name:rvZoom}
+.rv-tick{animation:rvTick linear both;animation-timeline:view();animation-range:entry 10% cover 25%;transform-origin:left}
+.rv-beam{animation:rvBeam linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.rv-par{animation:rvPar linear both;animation-timeline:scroll(root);animation-range:0 900px}
+.rv-out{animation:rvOut linear both;animation-timeline:scroll(root);animation-range:0 700px}
+.rv-head{animation:rvHead linear both;animation-timeline:scroll(root);animation-range:0 240px}
+.rv-dot{animation:rvDot linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
+}
+@keyframes rvUp{from{opacity:0;transform:translateY(48px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes rvRow{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes rvZoom{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes rvTick{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes rvBeam{from{transform:scaleX(.05);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes rvPar{to{transform:translateY(160px) scale(1.06)}}
+@keyframes rvOut{to{opacity:0;transform:translateY(-80px)}}
+@keyframes rvHead{to{background-color:rgba(5,5,6,.78);border-bottom-color:rgba(255,255,255,.08)}}
+@keyframes rvDot{from{background:#2B2C33;box-shadow:none}to{background:#FF3B45;box-shadow:0 0 10px #FF3B45,0 0 24px rgba(255,59,69,.6)}}
+@media (prefers-reduced-motion:reduce){[class*="rv-"]{animation:none!important}}
+@media (max-width:760px){header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav[aria-label="Main"]{position:fixed!important;left:12px;right:12px;bottom:14px;z-index:40;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}nav[aria-label="Main"] a{flex:none}.hide-sm{display:none!important}}
+
+/* fallback reveal for browsers without scroll-driven animations (Firefox) */
+html{scroll-behavior:smooth}
+.js-io .rv-up,.js-io .rv-row,.js-io .rv-zoom{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js-io .rv-row{transform:translateX(-40px)}
+.js-io .rv-tick,.js-io .rv-beam{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.js-io .in{opacity:1!important;transform:none!important}
+nav a.cur{color:#fff}
+/* ---------- interaction layer ---------- */
+.spot{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--cx,70%) var(--cy,40%),rgba(255,255,255,.035),rgba(255,59,69,.035) 40%,rgba(0,0,0,0) 70%)}
+.prog{position:fixed;left:0;top:0;z-index:60;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#C8102E,#FF3B45 70%,#FFC2C5);box-shadow:0 0 10px #FF3B45}
+.glow{position:relative;isolation:isolate}
+.glow::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;padding:1px;background:radial-gradient(140px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.32),rgba(255,255,255,0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;z-index:-1;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
+.btn-red.glow::after{background:radial-gradient(120px circle at var(--mx,50%) var(--my,50%),rgba(255,210,214,.7),rgba(255,59,69,0) 70%)}
+.glow:hover::after,.glow:hover::before,.glow:focus-visible::after{opacity:1}
+.mag{transition:translate .35s cubic-bezier(.34,1.45,.55,1),box-shadow .25s}
+:focus-visible{outline:2px solid #C4C8CE;outline-offset:3px}
+#heroArt{transform:perspective(1400px) rotateY(calc(var(--px,0) * -4deg)) rotateX(calc(var(--py,0) * 3deg)) translate(calc(var(--px,0) * -14px),calc(var(--py,0) * -10px));transform-origin:70% 50%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.h2{margin:0;font-family:'Lexend Exa',Michroma,sans-serif;font-weight:400;text-transform:uppercase;font-size:36px;letter-spacing:.04em;line-height:1.15}
+
+/* liquid tab bar */
+.tabs{position:relative;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;font-size:14px;font-weight:500}
+.tab{position:relative;z-index:2;display:flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;color:#9A9FA8;white-space:nowrap;transition:color .25s}
+.tab:hover,.tab[aria-current="true"]{color:#fff}
+.lens,.hoverlens{position:absolute;top:5px;left:0;height:40px;border-radius:999px;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.45,.55,1),width .55s cubic-bezier(.34,1.45,.55,1),opacity .2s}
+.lens{z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 55%,rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),inset 0 0 12px rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.35)}
+.lens::after{content:"";position:absolute;left:50%;bottom:4px;width:16px;height:2px;margin-left:-8px;border-radius:2px;background:#FF3B45;box-shadow:0 0 8px #FF3B45,0 0 16px rgba(255,59,69,.6)}
+.hoverlens{z-index:0;opacity:0;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.tabs:hover .hoverlens{opacity:1}
+
+/* services accordion */
+.slist{border-top:1px solid rgba(255,255,255,.1)}
+.srow{position:relative;border-bottom:1px solid rgba(255,255,255,.1)}
+.srow::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#FF3B45,rgba(255,59,69,0));box-shadow:0 0 10px #FF3B45;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.srow:hover::before,.srow.open::before{transform:scaleX(1)}
+.shead{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 32px;padding:26px 4px;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+.shead:focus-visible{outline:2px solid #C4C8CE;outline-offset:-2px;border-radius:8px}
+.srow:hover .shead{padding-left:18px}
+.snum{flex:0 0 56px;font-family:Michroma,sans-serif;font-size:14px;color:#FF3B45}
+.stitle{flex:1 1 300px;font-family:'Lexend Exa',Michroma,sans-serif;font-size:22px;letter-spacing:.02em;color:#ECEDEF}
+.sdesc{flex:2 1 360px;font-size:15px;color:#9A9FA8}
+.sfrom{flex:0 0 auto;font-size:14px;color:#C4C8CE}.sfrom b{color:#fff;font-weight:600}
+.splus{position:relative;flex:0 0 28px;height:28px;align-self:center;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.splus::before,.splus::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:#ECEDEF;transition:transform .4s cubic-bezier(.34,1.45,.55,1)}
+.splus::after{transform:rotate(90deg)}
+.srow.open .splus{border-color:rgba(255,120,128,.6);box-shadow:0 0 14px rgba(255,59,69,.35)}
+.srow.open .splus::after{transform:rotate(0)}
+.sbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.sbody>div{overflow:hidden;padding-left:92px}
+.srow.open .sbody{grid-template-rows:1fr}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding-top:2px}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;font-size:14px;color:#D9DCE0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.more{display:inline-block;margin:16px 0 28px;font-size:14px;font-weight:600;color:#FF8A90}
+
+/* package switcher */
+.segs{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:5px;border-radius:999px}
+.seg{position:relative;z-index:2;height:42px;padding:0 20px;border:0;background:none;border-radius:999px;font:inherit;font-size:15px;font-weight:500;color:#9A9FA8;cursor:pointer;transition:color .25s}
+.seg:hover,.seg.on{color:#fff}
+.seglens{position:absolute;z-index:1;top:5px;left:0;height:42px;border-radius:999px;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.45,.55,1),width .55s cubic-bezier(.34,1.45,.55,1);background:linear-gradient(180deg,rgba(255,92,100,.5),rgba(200,16,46,.5));border:1px solid rgba(255,120,128,.45);box-shadow:inset 0 1px 0 rgba(255,200,204,.45),0 0 24px rgba(255,59,69,.3)}
+.pgrid{display:flex;flex-wrap:wrap;gap:22px;align-items:stretch;perspective:1200px}
+.pcard{flex:1 1 330px;box-sizing:border-box;border-radius:24px 24px 0 24px;padding:34px 32px 44px;display:flex;flex-direction:column;gap:18px;transition:rotate .5s cubic-bezier(.2,.8,.2,1),border-color .3s,opacity .35s,translate .35s}
+.pcard.hot{border-color:rgba(255,120,128,.45)}
+.pgrid.swap .pcard{opacity:0;translate:0 24px}
+.ptag{margin:0;font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9A9FA8}.hot .ptag{color:#FF6A72}
+.pname{margin:0;font-family:'Lexend Exa',Michroma,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em}
+.pprice{margin:0;font-size:40px;font-weight:600;letter-spacing:-.02em}.pprice span{font-size:14px;font-weight:400;letter-spacing:0;color:#9A9FA8}
+.pbeam{height:1px;opacity:.35}.hot .pbeam{opacity:1}
+.plist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px;font-size:15px;color:#C9CCD1}
+.plist li{display:flex;gap:12px}.dash{flex:none;width:14px;height:2px;margin-top:11px;background:#FF3B45;box-shadow:0 0 8px #FF3B45}
+.pbtn{margin-top:auto;display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-size:15px;font-weight:500;color:#fff}
+.extra{margin:0;align-self:center;padding:14px 22px;border-radius:999px;font-size:14px;color:#D9DCE0;text-align:center}
+.extra:empty{display:none}
+
+/* form */
+.sheet{flex:1 1 400px;max-width:460px;box-sizing:border-box;border-radius:28px;padding:30px;background:linear-gradient(180deg,rgba(32,33,38,.62),rgba(12,12,15,.62));display:flex;flex-direction:column;gap:14px}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#9A9FA8}
+.inp::placeholder{color:#6F747C}
+.inp.flash{border-color:rgba(255,120,128,.7);box-shadow:0 0 0 4px rgba(255,59,69,.15),0 0 24px rgba(255,59,69,.25)}
+.ferr{margin:0;min-height:0;font-size:13px;color:#FF8A90}.ferr:empty{display:none}
+.fhint{margin:0;font-size:12px;color:#6F747C;text-align:center}
+.sent{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:30px 10px}
+@media (max-width:760px){.sbody>div{padding-left:4px}.splus{display:none}.h2{font-size:28px}}
+@media (prefers-reduced-motion:reduce){#heroArt,.pcard,.mag,.lens,.seglens,.sbody{transition:none!important}.pcard{rotate:none!important}}
+/* brochure 2026-27 card details */
+.pcard{flex:1 1 260px}
+.pline{margin:6px 0 0;font-size:14px;color:#9A9FA8}
+.psmall{margin:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#C9CCD1}
+.pcard.sig{border-color:rgba(255,120,128,.6);background:linear-gradient(180deg,rgba(255,59,69,.34),rgba(200,16,46,.16) 55%,rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,200,204,.35),0 0 40px rgba(255,59,69,.22),0 10px 30px rgba(0,0,0,.45)}
+.pcard.sig .ptag{color:#FFD2D5}.pcard.sig .pbeam{opacity:1}.pcard.sig .pline{color:#E8C9CB}
+.extra{border-radius:0;max-width:880px;padding:0;background:none;border:0;box-shadow:none;font-size:13px;line-height:1.6;color:#6F747C;margin-top:-14px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1100px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fgrid{grid-template-columns:1fr}}
+.fcol{flex:0 1 auto;min-width:150px;display:flex;flex-direction:column;gap:10px}
+.fcol h4{margin:0 0 6px;font-family:Michroma,sans-serif;font-weight:400;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6F747C}
+.fcol a{color:#C4C8CE}.fcol a.bul{display:inline-flex;align-items:center;gap:10px}.fcol a.bul::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#FF3B45;box-shadow:0 0 8px rgba(255,59,69,.6)}.fcol a.ci{display:inline-flex;align-items:center;gap:9px}.ci svg{flex:none;width:15px;height:15px;fill:none;stroke:#FF3B45;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fcol a:hover{color:#fff}
+@media (max-width:760px){.foot{padding-bottom:100px!important}}
+
+</style>
+</head>
+<body>
+<div class="spot" aria-hidden="true"></div><div class="prog" id="prog" aria-hidden="true"></div>
+<div style="position: relative; overflow: clip; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55; color: #ECEDEF; background: #050506">
+
+<!-- HEADER -->
+<header class="rv-head" style="position: sticky; top: 0; z-index: 30; background: linear-gradient(180deg, rgba(5,5,6,.82), rgba(5,5,6,0)); background-color: rgba(5,5,6,0); border-bottom: 1px solid rgba(255,255,255,0); backdrop-filter: blur(6px)">
+<div style="padding: 18px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<a href="#top" aria-label="DROVYN home" style="display: flex; align-items: center; gap: 14px">
+<img src="assets/logo.png" alt="" style="height: 34px; width: auto; display: block; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6))">
+<span class="word" style="font-family: Michroma, sans-serif; font-size: 15px; letter-spacing: .55em">DROVYN</span>
+</a>
+<nav aria-label="Main" class="glass tabs" id="tabs"><span class="hoverlens" id="hoverlens"></span><span class="lens" id="lens"></span><a class="tab" href="#top" aria-current="true">Home</a><a class="tab" href="#services">Services</a><a class="tab" href="#packages">Packages</a><a class="tab" href="#work">Work</a><a class="tab" href="#contact">Contact</a></nav>
+<a href="#contact" class="glass glow hide-sm" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #ECEDEF">Free strategy call<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="top" style="position: relative; margin-top: -84px; min-height: 820px; padding: 170px 5% 120px; display: flex; align-items: center; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 55% at 78% 45%, rgba(255,40,52,.10), rgba(255,40,52,0) 70%), radial-gradient(70% 30% at 50% 108%, rgba(255,40,52,.22), rgba(255,40,52,0) 70%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; bottom: -560px; height: 640px; border-radius: 50%; border-top: 1.5px solid rgba(255,59,69,.55); box-shadow: 0 -6px 30px rgba(255,59,69,.25), inset 0 18px 40px rgba(255,59,69,.08); pointer-events: none"></div>
+<div aria-hidden="true" class="rv-par" style="position: absolute; top: 0; right: 0; bottom: 0; left: 42%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 100%)">
+<svg id="heroArt" viewBox="0 0 900 860" preserveAspectRatio="xMaxYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060607"/><stop offset=".45" stop-color="#0C0D0F"/><stop offset=".62" stop-color="#070708"/><stop offset="1" stop-color="#101114"/></linearGradient>
+<pattern id="brush" width="4" height="4" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="1" height="4" fill="#ffffff" opacity=".012"/><rect x="2" y="0" width="1" height="4" fill="#000000" opacity=".08"/></pattern>
+<linearGradient id="e1" gradientUnits="userSpaceOnUse" x1="260" y1="230" x2="-40" y2="510"><stop offset="0" stop-color="#FFE1E3"/><stop offset=".08" stop-color="#FF4A53"/><stop offset=".55" stop-color="#FF3B45" stop-opacity=".45"/><stop offset="1" stop-color="#FF3B45" stop-opacity="0"/></linearGradient>
+<linearGradient id="e2" gradientUnits="userSpaceOnUse" x1="640" y1="235" x2="-40" y2="871"><stop offset="0" stop-color="#FFE1E3"/><stop offset=".05" stop-color="#FF4A53"/><stop offset=".55" stop-color="#FF3B45" stop-opacity=".75"/><stop offset=".62" stop-color="#FFC9CC"/><stop offset=".7" stop-color="#FF3B45" stop-opacity=".55"/><stop offset="1" stop-color="#FF3B45" stop-opacity="0"/></linearGradient>
+<linearGradient id="e3" gradientUnits="userSpaceOnUse" x1="960" y1="470" x2="560" y2="844"><stop offset="0" stop-color="#FF6A72" stop-opacity=".8"/><stop offset="1" stop-color="#FF3B45" stop-opacity="0"/></linearGradient>
+<linearGradient id="eBack" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="-40" y2="561"><stop offset="0" stop-color="#FF3B45" stop-opacity=".55"/><stop offset=".6" stop-color="#FF3B45" stop-opacity=".18"/><stop offset="1" stop-color="#FF3B45" stop-opacity="0"/></linearGradient>
+<linearGradient id="vEdge" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E4E7EB" stop-opacity=".35"/><stop offset="1" stop-color="#E4E7EB" stop-opacity="0"/></linearGradient>
+<linearGradient id="vEdgeRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B45" stop-opacity="0"/><stop offset=".55" stop-color="#FF3B45" stop-opacity=".45"/><stop offset="1" stop-color="#FF8A90" stop-opacity=".9"/></linearGradient>
+<filter id="bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="bloomWide" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<line x1="560" y1="0" x2="-40" y2="561" stroke="url(#eBack)" stroke-width="1"/>
+<line x1="640" y1="440" x2="360" y2="702" stroke="#FF3B45" stroke-opacity=".22" stroke-width="1"/>
+<path d="M900 620 Q 880 780 760 870" fill="none" stroke="#FF3B45" stroke-opacity=".35" stroke-width="1.2"/>
+<polygon points="640,0 960,0 960,470 640,769" fill="url(#metal)"/><polygon points="640,0 960,0 960,470 640,769" fill="url(#brush)"/>
+<line x1="960" y1="470" x2="560" y2="844" stroke="url(#e3)" stroke-width="1.2"/>
+<polygon points="-40,0 260,0 260,230 -40,510" fill="url(#metal)"/><polygon points="-40,0 260,0 260,230 -40,510" fill="url(#brush)"/>
+<line x1="260" y1="0" x2="260" y2="230" stroke="url(#vEdgeRed)" stroke-width="1"/>
+<line class="breathe" x1="260" y1="230" x2="-40" y2="510" stroke="url(#e1)" stroke-width="7" filter="url(#bloom)"/>
+<line x1="260" y1="230" x2="-40" y2="510" stroke="url(#e1)" stroke-width="1.5"/>
+<circle class="breathe" cx="258" cy="232" r="10" fill="#FF3B45" opacity=".3" filter="url(#bloom)"/>
+<polygon points="260,0 640,0 640,235 260,590" fill="url(#metal)"/><polygon points="260,0 640,0 640,235 260,590" fill="url(#brush)"/>
+<line x1="260" y1="0" x2="260" y2="590" stroke="url(#vEdge)" stroke-width="1"/>
+<line x1="640" y1="0" x2="640" y2="235" stroke="url(#vEdgeRed)" stroke-width="1.2"/>
+<line x1="640" y1="235" x2="-40" y2="871" stroke="url(#e2)" stroke-width="22" filter="url(#bloomWide)" opacity=".35"/>
+<line class="breathe b2" x1="640" y1="235" x2="-40" y2="871" stroke="url(#e2)" stroke-width="7" filter="url(#bloom)"/>
+<line x1="640" y1="235" x2="-40" y2="871" stroke="url(#e2)" stroke-width="1.6"/>
+<circle class="breathe b2" cx="637" cy="238" r="12" fill="#FF3B45" opacity=".35" filter="url(#bloom)"/>
+<line class="sweep" x1="640" y1="235" x2="-40" y2="871" stroke="#FFD2D5" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="rv-out" style="position: relative; z-index: 3; max-width: 700px; display: flex; flex-direction: column">
+<div class="tick" style="margin-bottom: 28px"></div>
+<h1 class="chrome" style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(25px, 3.6vw, 58px); line-height: 1.05; letter-spacing: .035em; white-space: nowrap">Built to endure.</h1>
+<p style="margin: 14px 0 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 300; font-size: clamp(13px, 1.85vw, 26px); letter-spacing: .26em; text-transform: uppercase; white-space: nowrap"><span class="silv">Rebuild. Evolve. </span><span class="rgrad">Ascend.</span></p>
+<div class="beam" style="margin: 34px 0 38px; max-width: 640px"></div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #C9CCD1; max-width: 56ch">One team for everything your brand needs online. Social media, shoots, websites and creator growth for cafés, restaurants, brands and creators, at one fair price.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 38px">
+<a href="https://wa.me/918757452552" class="btn-red glow mag" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 28px; border-radius: 999px; font-size: 16px; font-weight: 500; color: #fff">Talk to us on WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#packages" class="glass glow mag" style="display: inline-flex; align-items: center; height: 54px; padding: 0 26px; border-radius: 999px; font-size: 16px; font-weight: 500; color: #ECEDEF">See packages</a>
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: #9A9FA8">First call free · Fair, fixed prices · No hidden charges</p>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="position: relative; padding: 110px 5%">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 22px"><div class="tick rv-tick"></div>
+<h2 class="chrome rv-up h2">What we do</h2></div>
+<p class="rv-up" style="margin: 0; max-width: 46ch; font-size: 16px; color: #9A9FA8">Everything your brand needs online, in one place. Tap any service for its full price list. Prices in INR, plus GST where applicable.</p>
+</div>
+<div class="slist"><div class="srow rv-row">
+<button class="shead" type="button" aria-expanded="false"><span class="snum">01</span><span class="stitle">Social media management</span><span class="sdesc">Posts, reels, Meta ads and influencer promotions that fill tables, run every month.</span><span class="sfrom">from <b>₹8,999 / mo</b></span><span class="splus" aria-hidden="true"></span></button>
+<div class="sbody"><div><div class="chips"><span class="chip">Basecamp ₹8,999 / mo</span><span class="chip">Ascent ₹15,999 / mo</span><span class="chip">Summit ₹24,999 / mo</span><span class="chip">Summit + Live Music ₹34,999 / mo</span><span class="chip">Singer only ₹4,000 per 2-hour session</span></div><a href="#packages" class="more" data-tabgo="cafes">See packages →</a></div></div>
+</div><div class="srow rv-row">
+<button class="shead" type="button" aria-expanded="false"><span class="snum">02</span><span class="stitle">Events &amp; brand shoots</span><span class="sdesc">We script, shoot and edit reels at your venue, launch or event, ready to post.</span><span class="sfrom">from <b>₹7,999</b></span><span class="splus" aria-hidden="true"></span></button>
+<div class="sbody"><div><div class="chips"><span class="chip">Take One, 4 reels ₹7,999</span><span class="chip">Director’s Cut, 6 reels ₹11,999</span><span class="chip">Blockbuster, 8 reels ₹13,999</span></div><a href="#packages" class="more" data-tabgo="shoots">See packages →</a></div></div>
+</div><div class="srow rv-row">
+<button class="shead" type="button" aria-expanded="false"><span class="snum">03</span><span class="stitle">Creator growth</span><span class="sdesc">Consistent posting, sharper reels and a personal brand that grows, without the burnout.</span><span class="sfrom">from <b>₹7,999 / mo</b></span><span class="splus" aria-hidden="true"></span></button>
+<div class="sbody"><div><div class="chips"><span class="chip">Rising ₹7,999 / mo</span><span class="chip">Trending ₹12,999 / mo</span><span class="chip">Iconic ₹19,999 / mo</span><span class="chip">Scripts, reel series and brand-deal campaigns on request</span></div><a href="#packages" class="more" data-tabgo="creators">See packages →</a></div></div>
+</div><div class="srow rv-row">
+<button class="shead" type="button" aria-expanded="false"><span class="snum">04</span><span class="stitle">Websites</span><span class="sdesc">Fast, mobile-friendly sites with no page limits, built to turn visitors into calls and orders.</span><span class="sfrom">from <b>₹16,999</b></span><span class="splus" aria-hidden="true"></span></button>
+<div class="sbody"><div><div class="chips"><span class="chip">Flagship ₹16,999</span><span class="chip">Landmark ₹20,999</span><span class="chip">Maintenance from ₹1,999 / mo</span></div><a href="#packages" class="more" data-tabgo="websites">See packages →</a></div></div>
+</div><div class="srow rv-row">
+<button class="shead" type="button" aria-expanded="false"><span class="snum">05</span><span class="stitle">Digital solutions</span><span class="sdesc">Smart tools for your business, from QR menus to your own app.</span><span class="sfrom">from <b>₹499</b></span><span class="splus" aria-hidden="true"></span></button>
+<div class="sbody"><div><div class="chips"><span class="chip">Digital QR menu ₹499</span><span class="chip">Landing page ₹2,999</span><span class="chip">3D virtual tour ₹7,999</span><span class="chip">Customer engagement site ₹15,999</span><span class="chip">Custom dashboard ₹20,999</span><span class="chip">Android + iOS app ₹34,999</span><span class="chip">Loyalty &amp; rewards site on request</span><span class="chip">Booking integration on request</span></div><a href="#contact" class="more" data-pick="Digital solutions">Ask about this →</a></div></div>
+</div><div class="srow rv-row">
+<button class="shead" type="button" aria-expanded="false"><span class="snum">06</span><span class="stitle">Add-ons</span><span class="sdesc">Add any of these to a plan, whenever you need a little extra.</span><span class="sfrom">from <b>₹199</b></span><span class="splus" aria-hidden="true"></span></button>
+<div class="sbody"><div><div class="chips"><span class="chip">Extra post / carousel ₹199 / ₹399</span><span class="chip">Extra reel edit ₹899</span><span class="chip">Extra reel, filmed &amp; edited ₹1,999</span><span class="chip">Extra filming hour ₹1,499</span><span class="chip">Product photography session ₹1,999</span><span class="chip">Voiceover ₹1,199</span><span class="chip">Live singer ₹4,500 per session</span></div><a href="#contact" class="more" data-pick="Add-ons">Ask about this →</a></div></div>
+</div></div>
+</div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="position: relative; padding: 110px 5%">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 45% at 50% 40%, rgba(255,40,52,.08), rgba(255,40,52,0) 70%)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<div class="tick rv-tick"></div>
+<h2 class="chrome rv-up h2">Packages</h2>
+<div class="glass segs rv-up" role="tablist" aria-label="Package type"><span class="seglens" id="seglens"></span><button type="button" class="seg on" data-plan="cafes" role="tab" aria-selected="true">Cafés &amp; restaurants</button><button type="button" class="seg" data-plan="shoots" role="tab" aria-selected="false">Events &amp; shoots</button><button type="button" class="seg" data-plan="creators" role="tab" aria-selected="false">Creators</button><button type="button" class="seg" data-plan="websites" role="tab" aria-selected="false">Websites</button></div>
+<p class="rv-up" id="planNote" style="margin: 0; max-width: 60ch; font-size: 16px; color: #9A9FA8">Monthly plans, paid at the start of each month.</p>
+</div>
+<div class="pgrid rv-up" id="pgrid"><article class="glass panel pcard glow " data-tilt>
+<p class="ptag">&#160;</p>
+<div><h3 class="pname">Basecamp</h3><p class="pline">Get on Instagram, properly</p></div>
+<p class="pprice">₹8,999<span> / month</span></p>
+<div class="beam pbeam"></div>
+<ul class="plist"><li><span class="dash"></span>8 posts a month</li><li><span class="dash"></span>4 reels, edited from your footage</li><li><span class="dash"></span>Captions and hashtags</li><li><span class="dash"></span>Monthly content calendar</li><li><span class="dash"></span>Monthly performance report</li></ul>
+
+<a href="#contact" class="glass pbtn glow" data-pick="Basecamp">Choose Basecamp</a>
+</article><article class="glass panel pcard glow hot" data-tilt>
+<p class="ptag">Most popular</p>
+<div><h3 class="pname">Ascent</h3><p class="pline">Bring new customers in</p></div>
+<p class="pprice">₹15,999<span> / month</span></p>
+<div class="beam pbeam"></div>
+<ul class="plist"><li><span class="dash"></span>12 posts and 6 reels</li><li><span class="dash"></span>2 Meta ad campaigns a month (you pay Meta directly)</li><li><span class="dash"></span>1 influencer promotion, creator fee included</li><li><span class="dash"></span>Replies to comments and DMs</li><li><span class="dash"></span>Monthly strategy call</li></ul>
+
+<a href="#contact" class="btn-red pbtn glow" data-pick="Ascent">Choose Ascent</a>
+</article><article class="glass panel pcard glow " data-tilt>
+<p class="ptag">&#160;</p>
+<div><h3 class="pname">Summit</h3><p class="pline">Become the place to be</p></div>
+<p class="pprice">₹24,999<span> / month</span></p>
+<div class="beam pbeam"></div>
+<ul class="plist"><li><span class="dash"></span>16 posts and 8 reels</li><li><span class="dash"></span>1 shoot at your venue (4 hrs)</li><li><span class="dash"></span>4 Meta ad campaigns a month (you pay Meta directly)</li><li><span class="dash"></span>3 influencer promotions, creator fees included</li><li><span class="dash"></span>Full account management</li></ul>
+
+<a href="#contact" class="glass pbtn glow" data-pick="Summit">Choose Summit</a>
+</article><article class="glass panel pcard glow sig" data-tilt>
+<p class="ptag">Signature offer</p>
+<div><h3 class="pname">Summit + Live Music</h3></div>
+<p class="pprice">₹34,999<span> / month</span></p>
+<div class="beam pbeam"></div>
+<ul class="plist"><li><span class="dash"></span>Everything in Summit</li><li><span class="dash"></span>4 live sessions a month, 2 hrs every week</li><li><span class="dash"></span>Music style agreed with you</li><li><span class="dash"></span>We film the nights for your reels</li></ul>
+<p class="psmall">Subject to artist availability. Just need a singer? ₹4,000 per 2-hour session</p>
+<a href="#contact" class="btn-red pbtn glow" data-pick="Summit + Live Music">Choose Summit + Live Music</a>
+</article></div>
+<p id="planExtra" class="extra"></p>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section style="position: relative; padding: 90px 5%">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div class="tick rv-tick"></div>
+<h2 class="chrome rv-up" style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 36px; letter-spacing: .04em; line-height: 1.15">How we work</h2>
+</div>
+<div class="beam rv-beam"></div>
+<ol style="margin: -30px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 28px">
+
+<li class="rv-up" style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 10px">
+<span class="rv-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #FF3B45; box-shadow: 0 0 10px #FF3B45, 0 0 24px rgba(255,59,69,.6)"></span>
+<span style="margin-top: 8px; font-family: Michroma, sans-serif; font-size: 12px; letter-spacing: .2em; color: #6F747C">01</span>
+<h3 style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; font-size: 21px; text-transform: uppercase; letter-spacing: .06em">Free first call</h3>
+<p style="margin: 0; font-size: 15px; color: #9A9FA8">We learn about your business, customers and goals.</p>
+</li>
+
+<li class="rv-up" style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 10px">
+<span class="rv-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #FF3B45; box-shadow: 0 0 10px #FF3B45, 0 0 24px rgba(255,59,69,.6)"></span>
+<span style="margin-top: 8px; font-family: Michroma, sans-serif; font-size: 12px; letter-spacing: .2em; color: #6F747C">02</span>
+<h3 style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; font-size: 21px; text-transform: uppercase; letter-spacing: .06em">A clear plan</h3>
+<p style="margin: 0; font-size: 15px; color: #9A9FA8">We suggest the right package and agree everything in writing.</p>
+</li>
+
+<li class="rv-up" style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 10px">
+<span class="rv-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #FF3B45; box-shadow: 0 0 10px #FF3B45, 0 0 24px rgba(255,59,69,.6)"></span>
+<span style="margin-top: 8px; font-family: Michroma, sans-serif; font-size: 12px; letter-spacing: .2em; color: #6F747C">03</span>
+<h3 style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; font-size: 21px; text-transform: uppercase; letter-spacing: .06em">We create, you approve</h3>
+<p style="margin: 0; font-size: 15px; color: #9A9FA8">Scripts, shoots, design and edits. Nothing goes live without your OK.</p>
+</li>
+
+<li class="rv-up" style="flex: 1 1 230px; display: flex; flex-direction: column; gap: 10px">
+<span class="rv-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #FF3B45; box-shadow: 0 0 10px #FF3B45, 0 0 24px rgba(255,59,69,.6)"></span>
+<span style="margin-top: 8px; font-family: Michroma, sans-serif; font-size: 12px; letter-spacing: .2em; color: #6F747C">04</span>
+<h3 style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; font-size: 21px; text-transform: uppercase; letter-spacing: .06em">You grow</h3>
+<p style="margin: 0; font-size: 15px; color: #9A9FA8">We post, engage, track results and improve every month.</p>
+</li>
+
+</ol>
+</div>
+</section>
+
+<!-- WORK -->
+<section id="work" style="position: relative; padding: 90px 5%">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div class="tick rv-tick"></div>
+<h2 class="chrome rv-up" style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 36px; letter-spacing: .04em; line-height: 1.15">Our work</h2>
+</div>
+<a href="https://instagram.com/drovyn.co" class="glass" style="display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500">More on Instagram<svg viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px; margin-left: 4px; fill: none; stroke: url(#igGrad); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><linearGradient id="igGrad" gradientUnits="userSpaceOnUse" x1="3" y1="21" x2="21" y2="3"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="#962FBF" stroke="none"/></svg>@drovyn.co</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px">
+<figure class="rv-zoom" style="flex: 1 1 300px; margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot class="panel" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px 22px 0 22px; background: linear-gradient(135deg, #0C0D0F, #060607); border: 1px solid rgba(255,255,255,.1); color: #6F747C; display: flex; align-items: center; justify-content: center; font-size: 14px">Reel cover</div>
+<figcaption style="font-size: 15px; color: #C4C8CE">[Client name] · Reel series</figcaption>
+</figure>
+<figure class="rv-zoom" style="flex: 1 1 300px; margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot class="panel" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px 22px 0 22px; background: linear-gradient(135deg, #0C0D0F, #060607); border: 1px solid rgba(255,255,255,.1); color: #6F747C; display: flex; align-items: center; justify-content: center; font-size: 14px">Brand shoot still</div>
+<figcaption style="font-size: 15px; color: #C4C8CE">[Client name] · Brand film</figcaption>
+</figure>
+<figure class="rv-zoom" style="flex: 1 1 300px; margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot class="panel" style="width: 100%; aspect-ratio: 4 / 5; border-radius: 22px 22px 0 22px; background: linear-gradient(135deg, #0C0D0F, #060607); border: 1px solid rgba(255,255,255,.1); color: #6F747C; display: flex; align-items: center; justify-content: center; font-size: 14px">Video thumbnail</div>
+<figcaption style="font-size: 15px; color: #C4C8CE">[Client name] · YouTube edit</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- TEAM (removed) -->
+<template id="removedTeam">
+<div class="fgrid">
+
+<div class="glass glow rv-up" style="flex: 1 1 250px; border-radius: 999px; padding: 8px 22px 8px 8px; display: flex; align-items: center; gap: 14px">
+<span class="glass" style="flex: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Michroma, sans-serif; font-size: 13px; letter-spacing: .06em">AR</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 16px; font-weight: 600">Amrit Raj</b><span style="font-size: 13px; color: #9A9FA8">Chief Executive Officer</span></span>
+</div>
+
+<div class="glass glow rv-up" style="flex: 1 1 250px; border-radius: 999px; padding: 8px 22px 8px 8px; display: flex; align-items: center; gap: 14px">
+<span class="glass" style="flex: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Michroma, sans-serif; font-size: 13px; letter-spacing: .06em">BS</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 16px; font-weight: 600">Bhavyakumar Soni</b><span style="font-size: 13px; color: #9A9FA8">Chief Technology Officer</span></span>
+</div>
+
+<div class="glass glow rv-up" style="flex: 1 1 250px; border-radius: 999px; padding: 8px 22px 8px 8px; display: flex; align-items: center; gap: 14px">
+<span class="glass" style="flex: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Michroma, sans-serif; font-size: 13px; letter-spacing: .06em">PS</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 16px; font-weight: 600">Payas Save</b><span style="font-size: 13px; color: #9A9FA8">Chief Operating Officer</span></span>
+</div>
+
+<div class="glass glow rv-up" style="flex: 1 1 250px; border-radius: 999px; padding: 8px 22px 8px 8px; display: flex; align-items: center; gap: 14px">
+<span class="glass" style="flex: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: Michroma, sans-serif; font-size: 13px; letter-spacing: .06em">PK</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><b style="font-size: 16px; font-weight: 600">Pratik Kumar</b><span style="font-size: 13px; color: #9A9FA8">Chief Growth Officer</span></span>
+</div>
+
+</div>
+</template>
+
+<!-- CONTACT -->
+<section id="contact" style="position: relative; padding: 110px 5% 150px; overflow: clip">
+<div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; bottom: -600px; height: 680px; border-radius: 50%; border-top: 1.5px solid rgba(255,59,69,.55); box-shadow: 0 -6px 30px rgba(255,59,69,.25), inset 0 18px 40px rgba(255,59,69,.08); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(70% 40% at 50% 100%, rgba(255,40,52,.2), rgba(255,40,52,0) 70%)"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 22px">
+<div class="tick rv-tick"></div>
+<h2 class="chrome rv-up" style="margin: 0; font-family: 'Lexend Exa', Michroma, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 40px; letter-spacing: .035em; line-height: 1.12">Let's build something that lasts.</h2>
+<p class="rv-up" style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CCD1; max-width: 48ch">Tell us about your business and goals. We'll recommend the right package and confirm the scope before you commit. Your first strategy call is free.</p>
+</div>
+<form aria-label="Enquiry" class="glass rv-up sheet" id="enq" novalidate>
+<h3 style="margin: 0 0 6px; font-family: Michroma, sans-serif; font-weight: 400; font-size: 17px; letter-spacing: .12em; text-transform: uppercase">Book a call</h3>
+<label class="fl">Your name<input class="inp" id="fName" type="text" autocomplete="name" required></label>
+<label class="fl">Phone or WhatsApp<input class="inp" id="fPhone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+<label class="fl">Email<input class="inp" id="fEmail" type="email" autocomplete="email" inputmode="email" placeholder="Optional"></label>
+<label class="fl">Business or Instagram handle<input class="inp" id="fBiz" type="text" placeholder="Optional"></label>
+<label class="fl">Interested in<input class="inp" id="fPkg" type="text" placeholder="Pick a package above, or type what you need"></label>
+<p class="ferr" id="fErr" role="alert"></p>
+<button type="submit" class="btn-red glow mag" style="margin-top: 6px; height: 52px; border-radius: 999px; color: #fff; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer">Request my free call</button>
+<p class="fhint" id="fHint">Opens WhatsApp with your details written out. Nothing is stored.</p>
+</form>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot" style="position: relative; border-top: 1px solid rgba(255,255,255,.08); padding: 64px 5% 28px; font-size: 14px; color: #9A9FA8">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+<div style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 18px">
+<a href="#top" aria-label="DROVYN home" style="display: flex; align-items: center; gap: 14px"><img src="assets/logo.png" alt="" style="height: 30px; width: auto; display: block"><span class="word" style="font-family: Michroma, sans-serif; font-size: 14px; letter-spacing: .55em">DROVYN</span></a>
+<p style="margin: 0; line-height: 1.6">Social media, shoots, websites and creator growth for cafés, restaurants, brands and creators.</p>
+</div>
+<div class="fcol"><h4>Contact</h4><a class="ci" href="tel:+918757452552"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 87574 52552</a><a class="ci" href="tel:+919472002590"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 94720 02590</a><a class="ci" href="mailto:info@drovyn.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>info@drovyn.com</a></div>
+<div class="fcol"><h4>Explore</h4><a class="bul" href="#services">Services</a><a class="bul" href="#packages">Packages</a><a class="bul" href="#work">Work</a></div>
+<div class="fcol"><h4>Follow</h4><a class="ci" href="https://instagram.com/drovyn.co"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke: url(#igGrad2); stroke-width: 2"><defs><linearGradient id="igGrad2" gradientUnits="userSpaceOnUse" x1="3" y1="21" x2="21" y2="3"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="#962FBF" stroke="none"/></svg><span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Instagram </span>@drovyn.co</span></a><a class="ci" href="https://wa.me/918757452552"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke: #25D366; stroke-width: 1.8"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.2c.2-.5.6-.6 1-.5l.8 1.6c.1.3 0 .5-.2.7l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.7-.2l1.6.8c.1.4 0 .8-.5 1.1-.6.4-1.5.6-2.6.1A9 9 0 0 1 8.9 10.9c-.5-1-.3-2 .1-2.7z" fill="#25D366" stroke="none"/></svg>WhatsApp</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #6F747C">
+<span>Prices in INR, plus GST where applicable.</span>
+</div>
+</div>
+</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // Your WhatsApp number with country code, digits only, e.g. "919876543210". Empty = the form falls back to email.
+  var WHATSAPP = "918757452552";
+  var PLANS = {"cafes": {"note": "Monthly plans, paid at the start of each month.", "extra": "", "html": "<article class=\"glass panel pcard glow \" data-tilt>\n<p class=\"ptag\">&#160;</p>\n<div><h3 class=\"pname\">Basecamp</h3><p class=\"pline\">Get on Instagram, properly</p></div>\n<p class=\"pprice\">₹8,999<span> / month</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>8 posts a month</li><li><span class=\"dash\"></span>4 reels, edited from your footage</li><li><span class=\"dash\"></span>Captions and hashtags</li><li><span class=\"dash\"></span>Monthly content calendar</li><li><span class=\"dash\"></span>Monthly performance report</li></ul>\n\n<a href=\"#contact\" class=\"glass pbtn glow\" data-pick=\"Basecamp\">Choose Basecamp</a>\n</article><article class=\"glass panel pcard glow hot\" data-tilt>\n<p class=\"ptag\">Most popular</p>\n<div><h3 class=\"pname\">Ascent</h3><p class=\"pline\">Bring new customers in</p></div>\n<p class=\"pprice\">₹15,999<span> / month</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>12 posts and 6 reels</li><li><span class=\"dash\"></span>2 Meta ad campaigns a month (you pay Meta directly)</li><li><span class=\"dash\"></span>1 influencer promotion, creator fee included</li><li><span class=\"dash\"></span>Replies to comments and DMs</li><li><span class=\"dash\"></span>Monthly strategy call</li></ul>\n\n<a href=\"#contact\" class=\"btn-red pbtn glow\" data-pick=\"Ascent\">Choose Ascent</a>\n</article><article class=\"glass panel pcard glow \" data-tilt>\n<p class=\"ptag\">&#160;</p>\n<div><h3 class=\"pname\">Summit</h3><p class=\"pline\">Become the place to be</p></div>\n<p class=\"pprice\">₹24,999<span> / month</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>16 posts and 8 reels</li><li><span class=\"dash\"></span>1 shoot at your venue (4 hrs)</li><li><span class=\"dash\"></span>4 Meta ad campaigns a month (you pay Meta directly)</li><li><span class=\"dash\"></span>3 influencer promotions, creator fees included</li><li><span class=\"dash\"></span>Full account management</li></ul>\n\n<a href=\"#contact\" class=\"glass pbtn glow\" data-pick=\"Summit\">Choose Summit</a>\n</article><article class=\"glass panel pcard glow sig\" data-tilt>\n<p class=\"ptag\">Signature offer</p>\n<div><h3 class=\"pname\">Summit + Live Music</h3></div>\n<p class=\"pprice\">₹34,999<span> / month</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>Everything in Summit</li><li><span class=\"dash\"></span>4 live sessions a month, 2 hrs every week</li><li><span class=\"dash\"></span>Music style agreed with you</li><li><span class=\"dash\"></span>We film the nights for your reels</li></ul>\n<p class=\"psmall\">Subject to artist availability. Just need a singer? ₹4,000 per 2-hour session</p>\n<a href=\"#contact\" class=\"btn-red pbtn glow\" data-pick=\"Summit + Live Music\">Choose Summit + Live Music</a>\n</article>"}, "shoots": {"note": "Actors, voiceover, location rental and special equipment are charged separately, and always quoted first.", "extra": "", "html": "<article class=\"glass panel pcard glow \" data-tilt>\n<p class=\"ptag\">&#160;</p>\n<div><h3 class=\"pname\">Take One</h3><p class=\"pline\">Your first set of reels</p></div>\n<p class=\"pprice\">₹7,999<span> 4 reels</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>Idea and script for every reel</li><li><span class=\"dash\"></span>One on-location shoot</li><li><span class=\"dash\"></span>Professional edit, one revision</li></ul>\n<p class=\"psmall\">₹2,000 per reel</p>\n<a href=\"#contact\" class=\"glass pbtn glow\" data-pick=\"Take One\">Choose Take One</a>\n</article><article class=\"glass panel pcard glow hot\" data-tilt>\n<p class=\"ptag\">Recommended</p>\n<div><h3 class=\"pname\">Director’s Cut</h3><p class=\"pline\">A story across every reel</p></div>\n<p class=\"pprice\">₹11,999<span> 6 reels</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>Everything in Take One</li><li><span class=\"dash\"></span>Creative direction and storyboard</li><li><span class=\"dash\"></span>One brand story across all 6 reels</li></ul>\n<p class=\"psmall\">₹2,000 per reel</p>\n<a href=\"#contact\" class=\"btn-red pbtn glow\" data-pick=\"Director’s Cut\">Choose Director’s Cut</a>\n</article><article class=\"glass panel pcard glow \" data-tilt>\n<p class=\"ptag\">Best value</p>\n<div><h3 class=\"pname\">Blockbuster</h3><p class=\"pline\">The full campaign</p></div>\n<p class=\"pprice\">₹13,999<span> 8 reels</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>Complete creative planning</li><li><span class=\"dash\"></span>Priority booking of a DROVYN team member</li><li><span class=\"dash\"></span>Best value per reel</li></ul>\n<p class=\"psmall\">₹1,750 per reel</p>\n<a href=\"#contact\" class=\"glass pbtn glow\" data-pick=\"Blockbuster\">Choose Blockbuster</a>\n</article>"}, "creators": {"note": "You create. We run the content machine.", "extra": "Scripts, reel series and brand-deal campaigns are also available. Ask us.", "html": "<article class=\"glass panel pcard glow \" data-tilt>\n<p class=\"ptag\">&#160;</p>\n<div><h3 class=\"pname\">Rising</h3><p class=\"pline\">Start posting consistently</p></div>\n<p class=\"pprice\">₹7,999<span> / month</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>4 posts and 6 reels</li><li><span class=\"dash\"></span>Captions and scheduling</li><li><span class=\"dash\"></span>Posting on time, every time</li></ul>\n\n<a href=\"#contact\" class=\"glass pbtn glow\" data-pick=\"Rising\">Choose Rising</a>\n</article><article class=\"glass panel pcard glow hot\" data-tilt>\n<p class=\"ptag\">Best value</p>\n<div><h3 class=\"pname\">Trending</h3><p class=\"pline\">Grow faster in your niche</p></div>\n<p class=\"pprice\">₹12,999<span> / month</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>12 posts and 8 reels</li><li><span class=\"dash\"></span>Content strategy for your niche</li><li><span class=\"dash\"></span>Monthly analytics report</li></ul>\n\n<a href=\"#contact\" class=\"btn-red pbtn glow\" data-pick=\"Trending\">Choose Trending</a>\n</article><article class=\"glass panel pcard glow \" data-tilt>\n<p class=\"ptag\">&#160;</p>\n<div><h3 class=\"pname\">Iconic</h3><p class=\"pline\">Run it like a brand</p></div>\n<p class=\"pprice\">₹19,999<span> / month</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>18 posts and 14 reels</li><li><span class=\"dash\"></span>1 professional filming session a month</li><li><span class=\"dash\"></span>Full account management</li></ul>\n\n<a href=\"#contact\" class=\"glass pbtn glow\" data-pick=\"Iconic\">Choose Iconic</a>\n</article>"}, "websites": {"note": "As many pages as you need: we plan them around your business, not a fixed template.", "extra": "Domain and hosting are paid separately and stay in your name. Maintenance from ₹1,999 a month.", "html": "<article class=\"glass panel pcard glow \" data-tilt>\n<p class=\"ptag\">&#160;</p>\n<div><h3 class=\"pname\">Flagship</h3><p class=\"pline\">A clean, professional website</p></div>\n<p class=\"pprice\">₹16,999<span> one-time</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>Pages as per your requirement</li><li><span class=\"dash\"></span>Looks great on every phone</li><li><span class=\"dash\"></span>Enquiry form and WhatsApp button</li><li><span class=\"dash\"></span>Google Maps and basic SEO</li><li><span class=\"dash\"></span>Launch support</li></ul>\n\n<a href=\"#contact\" class=\"glass pbtn glow\" data-pick=\"Flagship\">Choose Flagship</a>\n</article><article class=\"glass panel pcard glow hot\" data-tilt>\n<p class=\"ptag\">Stand out</p>\n<div><h3 class=\"pname\">Landmark</h3><p class=\"pline\">A website people remember</p></div>\n<p class=\"pprice\">₹20,999<span> one-time</span></p>\n<div class=\"beam pbeam\"></div>\n<ul class=\"plist\"><li><span class=\"dash\"></span>Everything in Flagship</li><li><span class=\"dash\"></span>Custom UI designed for your brand</li><li><span class=\"dash\"></span>3D and interactive elements</li><li><span class=\"dash\"></span>Smooth animations</li><li><span class=\"dash\"></span>Designed to turn visitors into customers</li></ul>\n\n<a href=\"#contact\" class=\"btn-red pbtn glow\" data-pick=\"Landmark\">Choose Landmark</a>\n</article>"}};
+  var root = document.documentElement;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };
+
+  /* scroll reveal fallback for browsers without scroll-driven animations (Firefox) */
+  if (!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) && "IntersectionObserver" in window && !still) {
+    root.classList.add("js-io");
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px" });
+    var watch = function (scope) { $$(".rv-up,.rv-row,.rv-zoom,.rv-tick,.rv-beam", scope).forEach(function (el) { rio.observe(el); }); };
+    watch();
+  }
+
+  /* cursor: spotlight, hero tilt, glow on glass edges, magnetic buttons */
+  var hero = $("#top");
+  if (fine && !still) {
+    var raf = 0, mx = 0, my = 0;
+    addEventListener("pointermove", function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        root.style.setProperty("--cx", mx + "px");
+        root.style.setProperty("--cy", my + "px");
+        var r = hero.getBoundingClientRect();
+        if (r.bottom > 0) {
+          root.style.setProperty("--px", ((mx / innerWidth) * 2 - 1).toFixed(3));
+          root.style.setProperty("--py", (((my - r.top) / r.height) * 2 - 1).toFixed(3));
+        }
+      });
+    }, { passive: true });
+  }
+  document.addEventListener("pointermove", function (e) {
+    var g = e.target.closest && e.target.closest(".glow");
+    if (!g) return;
+    var r = g.getBoundingClientRect();
+    g.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    g.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+  if (fine && !still) {
+    $$(".mag").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + "px " + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + "px";
+      });
+      b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+    });
+  }
+
+  /* package cards tilt toward the cursor */
+  function tilt(card) {
+    if (!fine || still) return;
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.rotate = (-y).toFixed(3) + " " + x.toFixed(3) + " 0 " + (Math.hypot(x, y) * 9).toFixed(2) + "deg";
+    });
+    card.addEventListener("pointerleave", function () { card.style.rotate = ""; });
+  }
+  $$("[data-tilt]").forEach(tilt);
+
+  /* liquid lens in the tab bar follows the section on screen */
+  var tabs = $("#tabs"), lens = $("#lens"), hl = $("#hoverlens"), links = $$(".tab", tabs);
+  function place(el, target) {
+    el.style.width = target.offsetWidth + "px";
+    el.style.transform = "translateX(" + target.offsetLeft + "px) translateY(" + (target.offsetTop - 5) + "px)";
+  }
+  function current() { return links.filter(function (a) { return a.getAttribute("aria-current") === "true"; })[0] || links[0]; }
+  function setCur(id) {
+    links.forEach(function (a) { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    place(lens, current());
+  }
+  links.forEach(function (a) { a.addEventListener("pointerenter", function () { place(hl, a); }); });
+  addEventListener("resize", function () { place(lens, current()); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(lens, current()); });
+  place(lens, current());
+  var so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) setCur(e.target.id); }); }, { rootMargin: "-45% 0px -50% 0px" });
+  ["top", "services", "packages", "work", "contact"].forEach(function (id) { var s = document.getElementById(id); if (s) so.observe(s); });
+
+  /* scroll progress line */
+  var prog = $("#prog"), ticking = false;
+  addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var max = root.scrollHeight - innerHeight;
+      prog.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+    });
+  }, { passive: true });
+
+  /* services: tap a row for its price list */
+  $$(".srow").forEach(function (row) {
+    var btn = $(".shead", row);
+    btn.addEventListener("click", function () {
+      var open = !row.classList.contains("open");
+      $$(".srow.open").forEach(function (o) { if (o !== row) { o.classList.remove("open"); $(".shead", o).setAttribute("aria-expanded", "false"); } });
+      row.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  /* packages: switch between Businesses, Creators, Brand filming, Websites */
+  var segs = $$(".seg"), seglens = $("#seglens"), grid = $("#pgrid"), note = $("#planNote"), extra = $("#planExtra");
+  function moveSeg() { var on = $(".seg.on"); if (on) place(seglens, on); }
+  function showPlan(key) {
+    if (!PLANS[key]) return;
+    segs.forEach(function (b) { var on = b.dataset.plan === key; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+    moveSeg();
+    grid.classList.add("swap");
+    setTimeout(function () {
+      grid.innerHTML = PLANS[key].html;
+      note.textContent = PLANS[key].note;
+      extra.textContent = PLANS[key].extra;
+      $$("[data-tilt]", grid).forEach(tilt);
+      requestAnimationFrame(function () { grid.classList.remove("swap"); });
+    }, still ? 0 : 280);
+  }
+  segs.forEach(function (b) { b.addEventListener("click", function () { showPlan(b.dataset.plan); }); });
+  addEventListener("resize", moveSeg);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveSeg);
+  moveSeg();
+
+  /* "See packages" in a service row opens the right tab */
+  document.addEventListener("click", function (e) {
+    var go = e.target.closest && e.target.closest("[data-tabgo]");
+    if (go) showPlan(go.dataset.tabgo);
+  });
+
+  /* "Choose …" fills the form and jumps to it */
+  var pkg = $("#fPkg");
+  document.addEventListener("click", function (e) {
+    var p = e.target.closest && e.target.closest("[data-pick]");
+    if (!p) return;
+    var seg = $(".seg.on");
+    var label = p.dataset.pick + (p.classList.contains("pbtn") && seg ? " (" + seg.textContent + ")" : "");
+    pkg.value = label;
+    pkg.classList.add("flash");
+    setTimeout(function () { pkg.classList.remove("flash"); $("#fName").focus({ preventScroll: true }); }, 900);
+  });
+
+  /* enquiry form: check it, then open WhatsApp (or email) with the details written out */
+  var form = $("#enq"), err = $("#fErr");
+  if (!WHATSAPP) $("#fHint").textContent = "Opens your email app with your details written out. Nothing is stored.";
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), biz = $("#fBiz").value.trim(), email = $("#fEmail").value.trim(), want = pkg.value.trim();
+    if (!name) { err.textContent = "Please add your name."; $("#fName").focus(); return; }
+    if (phone.replace(/\D/g, "").length < 10) { err.textContent = "Please add a phone or WhatsApp number we can reach you on."; $("#fPhone").focus(); return; }
+    err.textContent = "";
+    var msg = "Hi DROVYN, I'd like to book a free strategy call.\n\nName: " + name + "\nPhone: " + phone +
+      (email ? "\nEmail: " + email : "") + (biz ? "\nBusiness / handle: " + biz : "") + "\nInterested in: " + (want || "Not sure yet");
+    var url = WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg)
+                       : "mailto:info@drovyn.com?subject=" + encodeURIComponent("Strategy call request: " + name) + "&body=" + encodeURIComponent(msg);
+    if (WHATSAPP) window.open(url, "_blank", "noopener"); else location.href = url;
+    form.innerHTML = '<div class="sent"><div class="tick"></div><h3 style="margin:0;font-family:Michroma,sans-serif;font-weight:400;font-size:17px;letter-spacing:.12em;text-transform:uppercase">Almost there</h3>' +
+      '<p style="margin:0;color:#C9CCD1;font-size:15px">Send the message that just opened, and we\'ll get back to you to set up the call.</p></div>';
+  });
+})();
+
+</script>
+</body>
+</html>
